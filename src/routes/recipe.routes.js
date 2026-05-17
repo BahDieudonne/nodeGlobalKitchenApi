@@ -1,4 +1,12 @@
 import express from 'express';
+import * as recipeController from '../controllers/recipe.controller.js';
+
 const router = express.Router();
-router.get('/', (req, res) => res.json({ message: "working" }));
+
+// Define endpoint maps
+router.post('/', recipeController.createRecipe);
+router.get('/', recipeController.getAllRecipes);
+router.patch('/:id', recipeController.updateRecipe);
+router.delete('/:id', recipeController.deleteRecipe);
+
 export default router;
